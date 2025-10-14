@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="pl" data-theme="">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Mąki i ziarna – demo</title>
+
+    <!-- FONTY (szybka wersja, docelowo polecam self-host WOFF2) -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Montserrat:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ========= ROOT / PALETA ========= */
+        :root {
+            --clr-bg: #ffffff;
+            --clr-fg: #151515;
+            --clr-muted: #777;
+            --clr-border: #e7e2d8;
+            --clr-brand: #7a5c29;
+            --clr-brand-2: #b68c3a;
+            --clr-brand-contrast: #ffffff;
+
+            --radius-sm: .5rem;
+            --radius-md: .9rem;
+            --radius-lg: 1.25rem;
+            --shadow-1: 0 10px 30px rgba(0, 0, 0, .12);
+
+            --ff-base: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+            --ff-headings: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+
+            --fs-100: .875rem;
+            --fs-200: 1rem;
+            --fs-300: 1.125rem;
+            --lh: 1.5;
+            --gap-1: .5rem;
+            --gap-2: 1rem;
+            --gap-3: 1.5rem;
+            --gap-4: 2rem;
+            --container: 1200px;
+            --ring: 0 0 0 3px rgba(122, 92, 41, .25);
+            --transition: .2s ease;
+            --input-h: 48px;
+        }
+
+        /* ========= RESET / BAZA ========= */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            background: var(--clr-bg);
+            color: var(--clr-fg);
+            font-family: var(--ff-base);
+            line-height: var(--lh);
+            letter-spacing: .005em
+        }
+
+        img,
+        video,
+        canvas {
+            display: block;
+            max-width: 100%
+        }
+
+        a {
+            color: inherit
+        }
+
+        .container {
+            width: min(100% - 2rem, var(--container));
+            margin-inline: auto
+        }
+
+        .section {
+            padding-block: clamp(2.5rem, 6vw, 5.5rem)
+        }
+
+        /* ========= TYPOGRAFIA ========= */
+        h1,
+        h2,
+        h3 {
+            font-family: var(--ff-headings);
+            letter-spacing: .005em;
+            margin: 0 0 var(--gap-2)
+        }
+
+        h1 {
+            font-weight: 800;
+            font-size: clamp(1.9rem, 5.6vw, 3.25rem);
+            line-height: 1.15
+        }
+
+        h2 {
+            font-weight: 800;
+            font-size: clamp(1.5rem, 3.6vw, 2.25rem);
+            line-height: 1.2
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+            line-height: 1.25
+        }
+
+        .lead {
+            color: var(--clr-muted);
+            font-size: var(--fs-300);
+            margin: 0
+        }
+
+        /* ========= BUTTONS ========= */
+        .btn {
+            appearance: none;
+            border: 0;
+            background: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            padding: .9rem 1.15rem;
+            font: 600 var(--fs-200)/1 var(--ff-base);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            text-decoration: none;
+            white-space: nowrap;
+            user-select: none;
+            transition: transform var(--transition), filter var(--transition), opacity var(--transition), box-shadow var(--transition)
+        }
+
+        .btn:active {
+            transform: translateY(1px)
+        }
+
+        .btn:focus-visible {
+            outline: none;
+            box-shadow: var(--ring)
+        }
+
+        .btn.is-sm {
+            padding: .6rem .9rem;
+            font-size: var(--fs-100);
+            border-radius: var(--radius-sm)
+        }
+
+        .btn.is-lg {
+            padding: 1.05rem 1.35rem;
+            font-size: var(--fs-300);
+            border-radius: var(--radius-lg)
+        }
+
+        .btn__primary {
+            color: var(--clr-brand-contrast);
+            background: linear-gradient(180deg, var(--clr-brand), var(--clr-brand-2));
+            box-shadow: var(--shadow-1)
+        }
+
+        .btn__primary:hover {
+            filter: brightness(1.05)
+        }
+
+        .btn__secondary {
+            color: var(--clr-fg);
+            background: #f4efe3;
+            border: 1px solid var(--clr-border)
+        }
+
+        .btn__secondary:hover {
+            filter: brightness(1.03)
+        }
+
+        .btn__ghost {
+            color: var(--clr-brand);
+            background: transparent;
+            border: 1px solid currentColor
+        }
+
+        .btn__ghost:hover {
+            background: rgba(122, 92, 41, .06)
+        }
+
+        .btn-group {
+            display: flex;
+            gap: .75rem;
+            flex-wrap: wrap
+        }
+
+        /* ========= INPUTY ========= */
+        .input,
+        .textarea,
+        .select {
+            width: 100%;
+            font: 400 var(--fs-200)/var(--lh) var(--ff-base);
+            color: var(--clr-fg);
+            background: var(--clr-bg);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-md);
+            padding: .8rem 1rem;
+            transition: border-color var(--transition), box-shadow var(--transition), background var(--transition)
+        }
+
+        .input::placeholder,
+        .textarea::placeholder {
+            color: var(--clr-muted)
+        }
+
+        .input:focus-visible,
+        .textarea:focus-visible {
+            outline: none;
+            border-color: var(--clr-brand);
+            box-shadow: var(--ring)
+        }
+
+        .input {
+            height: var(--input-h)
+        }
+
+        .select {
+            height: var(--input-h);
+            appearance: none
+        }
+
+        .textarea {
+            min-height: 140px;
+            resize: vertical
+        }
+
+        .form__group {
+            display: grid;
+            gap: .45rem
+        }
+
+        .form__label {
+            font-weight: 600
+        }
+
+        .form__help {
+            color: var(--clr-muted);
+            font-size: var(--fs-100)
+        }
+
+        /* ========= HERO ========= */
+        .hero {
+            position: relative;
+            min-height: clamp(420px, 70vh, 820px);
+            color: var(--clr-brand-contrast);
+            isolation: isolate;
+            overflow: hidden
+        }
+
+        .hero__media {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden
+        }
+
+        .hero__poster,
+        .hero__video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        .hero__overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(0deg, rgba(0, 0, 0, .52), rgba(0, 0, 0, .24));
+            pointer-events: none
+        }
+
+        .hero__content {
+            position: relative;
+            z-index: 2;
+            width: min(100% - 2rem, var(--container));
+            margin-inline: auto;
+            padding-block: clamp(3rem, 10vw, 8rem);
+            display: grid;
+            gap: var(--gap-2);
+            max-width: 960px
+        }
+
+        .hero__poster {
+            opacity: 1;
+            transition: opacity .5s ease;
+            will-change: opacity
+        }
+
+        .hero.is-video-playing .hero__poster {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none
+        }
+
+        /* ========= USP ========= */
+        .usps .usps__head {
+            margin-bottom: var(--gap-3)
+        }
+
+        .usps .usps__lead {
+            color: var(--clr-muted);
+            margin: 0
+        }
+
+        .usps .usps__items {
+            display: grid;
+            gap: var(--gap-3);
+            grid-template-columns: 1fr
+        }
+
+        @media (min-width:768px) {
+            .usps .usps__items {
+                grid-template-columns: repeat(3, 1fr)
+            }
+        }
+
+        .usp {
+            background: #fff;
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-lg);
+            padding: var(--gap-3);
+            box-shadow: var(--shadow-1)
+        }
+
+        .usp__icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            margin-bottom: .9rem;
+            background: #f6f2ea;
+            box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .03)
+        }
+
+        .usp .i {
+            width: 28px;
+            height: 28px;
+            color: var(--clr-brand);
+            display: block
+        }
+
+        .usp__name {
+            margin: 0 0 .25rem;
+            font-weight: 800;
+            font-family: var(--ff-headings)
+        }
+
+        .usp__text {
+            margin: 0;
+            color: var(--clr-muted)
+        }
+
+        /* ========= PRODUCTS GRID ========= */
+        .products-grid__head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: var(--gap-2);
+            margin-bottom: var(--gap-3)
+        }
+
+        .products-grid__items {
+            display: grid;
+            gap: var(--gap-3);
+            grid-template-columns: 1fr 1fr
+        }
+
+        @media (min-width:1024px) {
+            .products-grid__items {
+                grid-template-columns: repeat(4, 1fr)
+            }
+        }
+
+        .product-card {
+            background: #fff;
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-1);
+            padding: var(--gap-2);
+            display: grid;
+            gap: var(--gap-2)
+        }
+
+        .product-card__media {
+            display: block;
+            border-radius: .9rem;
+            overflow: hidden;
+            aspect-ratio: 1/1
+        }
+
+        .product-card__media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        .product-card__title {
+            margin: 0
+        }
+
+        .product-card__title a {
+            text-decoration: none;
+            font-weight: 700
+        }
+
+        .product-card__badges {
+            display: flex;
+            gap: .4rem;
+            flex-wrap: wrap
+        }
+
+        .badge {
+            font-size: .75rem;
+            padding: .25rem .5rem;
+            border-radius: .5rem;
+            background: #f2efe6;
+            color: var(--clr-brand)
+        }
+
+        .product-card__foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--gap-2)
+        }
+
+        .product-card__price {
+            font-weight: 700
+        }
+
+        /* ========= ABOUT ========= */
+        .about__inner {
+            display: grid;
+            gap: var(--gap-3);
+            grid-template-columns: 1fr
+        }
+
+        @media (min-width:992px) {
+            .about__inner {
+                grid-template-columns: 1.1fr 1fr;
+                align-items: center
+            }
+        }
+
+        .about__media {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-1);
+            aspect-ratio: 4/3
+        }
+
+        .about__media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .about__head {
+            margin-bottom: var(--gap-2)
+        }
+
+        .about__list {
+            margin: 0;
+            padding-left: 1.1rem
+        }
+
+        .about__list li {
+            margin: .35rem 0
+        }
+
+        .about__cta {
+            display: flex;
+            gap: .75rem;
+            flex-wrap: wrap;
+            margin-top: var(--gap-2)
+        }
+
+        /* ========= CONTACT + MAP ========= */
+        .contact__inner {
+            display: grid;
+            gap: var(--gap-3);
+            grid-template-columns: 1fr
+        }
+
+        @media (min-width:1024px) {
+            .contact__inner {
+                grid-template-columns: 1.1fr .9fr
+            }
+        }
+
+        .contact__box {
+            background: #fff;
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-lg);
+            padding: var(--gap-3);
+            box-shadow: var(--shadow-1);
+            display: grid;
+            gap: var(--gap-2)
+        }
+
+        .contact__form {
+            display: grid;
+            gap: var(--gap-2)
+        }
+
+        .contact__meta {
+            color: var(--clr-muted);
+            font-size: var(--fs-100);
+            display: grid;
+            gap: .25rem
+        }
+
+        .contact__map {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            min-height: 340px;
+            box-shadow: var(--shadow-1)
+        }
+
+        .contact__map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block
+        }
+
+        @media (max-width:767px) {
+            .contact__map {
+                min-height: 280px
+            }
+        }
+
+        /* ========= FOOTER ========= */
+        .site-footer {
+            background: #0f0f0f;
+            color: #eaeaea;
+            border-top: 1px solid rgba(255, 255, 255, .06)
+        }
+
+        .site-footer a {
+            color: #eaeaea;
+            text-decoration: none
+        }
+
+        .site-footer a:hover {
+            color: #fff;
+            text-decoration: underline
+        }
+
+        .footer__top {
+            display: grid;
+            gap: var(--gap-3);
+            grid-template-columns: 1fr;
+            padding-block: clamp(2.5rem, 6vw, 5.5rem)
+        }
+
+        @media (min-width:1024px) {
+            .footer__top {
+                grid-template-columns: 1fr 1fr;
+                grid-auto-flow: dense
+            }
+        }
+
+        .footer__logo img {
+            width: 160px;
+            display: block;
+            filter: brightness(1.1) contrast(1.05)
+        }
+
+        .footer__tagline {
+            color: #bdbdbd;
+            margin-top: .75rem;
+            max-width: 44ch
+        }
+
+        .footer__nav {
+            display: grid;
+            gap: var(--gap-3);
+            grid-template-columns: repeat(2, 1fr)
+        }
+
+        @media (min-width:1280px) {
+            .footer__nav {
+                grid-template-columns: repeat(3, 1fr)
+            }
+        }
+
+        .footer__title {
+            margin: 0 0 .6rem;
+            font-weight: 800;
+            font-family: var(--ff-headings);
+            color: #fff
+        }
+
+        .footer__list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: .35rem
+        }
+
+        .footer__list a {
+            color: #d8d8d8
+        }
+
+        .footer__list a:hover {
+            color: #fff
+        }
+
+        .footer__newsletter {
+            grid-column: 1/-1;
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .06);
+            border-radius: var(--radius-lg);
+            padding: var(--gap-3);
+            display: grid;
+            gap: var(--gap-2)
+        }
+
+        .footer__form {
+            display: flex;
+            gap: .6rem;
+            flex-wrap: wrap
+        }
+
+        .footer__form .input {
+            background: #151515;
+            color: #fff;
+            border-color: rgba(255, 255, 255, .12)
+        }
+
+        .footer__hint {
+            color: #bdbdbd;
+            font-size: var(--fs-100);
+            margin: 0
+        }
+
+        .footer__social {
+            display: flex;
+            gap: .6rem;
+            margin-top: .6rem
+        }
+
+        .footer__social-link {
+            display: inline-grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .08);
+            transition: filter var(--transition), transform var(--transition)
+        }
+
+        .footer__social-link:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px)
+        }
+
+        .footer__social-link .i {
+            width: 18px;
+            height: 18px;
+            color: #fff
+        }
+
+        .footer__bottom {
+            border-top: 1px solid rgba(255, 255, 255, .06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--gap-2);
+            padding-block: 1rem
+        }
+
+        .footer__copy {
+            margin: 0;
+            color: #bdbdbd;
+            font-size: var(--fs-100)
+        }
+
+        .footer__links {
+            display: flex;
+            gap: 1rem
+        }
+
+        .footer__links a {
+            color: #d8d8d8
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SPRITE SVG (ładne „outline”) -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+        <symbol id="i-wheat-ol" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v18" />
+                <path d="M8 7l4 2l4-2l-4-2l-4 2z" />
+                <path d="M8 12l4 2l4-2l-4-2l-4 2z" />
+                <path d="M8 17l4 2l4-2l-4-2l-4 2z" />
+            </g>
+        </symbol>
+        <symbol id="i-mill-ol" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="7" y="10" width="10" height="10" rx="2" />
+                <path d="M12 10V4" />
+                <path d="M12 4l3 3M12 4L9 7" />
+                <path d="M7 14h10" />
+                <path d="M10 20v-6M14 20v-6" />
+            </g>
+        </symbol>
+        <symbol id="i-truck-ol" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="12" height="10" rx="2" />
+                <path d="M14 11h4l3 3v3h-7v-6Z" />
+                <circle cx="7" cy="19" r="2" />
+                <circle cx="18" cy="19" r="2" />
+            </g>
+        </symbol>
+    </svg>
+
+    <!-- HERO -->
+    <section class="hero" data-hero>
+        <div class="hero__media" data-hero-video>
+            <img class="hero__poster" src="poster.jpg" alt="" loading="eager" fetchpriority="high" decoding="sync">
+            <div class="hero__overlay" aria-hidden="true"></div>
+        </div>
+        <div class="hero__content">
+            <span class="hero__eyebrow" style="opacity:.9">Naturalne produkty</span>
+            <h1 class="hero__title">Z natury Roztoki — mąki i ziarna prosto od rolnika</h1>
+            <p class="lead">Świeżo mielone, w czterech wagach: 0,5 kg · 1 kg · 5 kg · 10 kg.</p>
+            <div class="btn-group">
+                <a class="btn btn__primary" href="#sklep">Zobacz sklep</a>
+                <a class="btn btn__secondary" href="#kontakt">Zapytaj o wysyłkę</a>
+            </div>
+        </div>
+
+        <!-- Wideo montowane progresywnie -->
+        <template id="hero-video-template" data-hero-tmpl>
+            <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="poster.jpg">
+                <source src="hero.webm" type="video/webm">
+                <source src="hero.mp4" type="video/mp4">
+            </video>
+        </template>
+    </section>
+
+    <!-- USP -->
+    <section class="section usps" aria-label="Dlaczego my">
+        <div class="container">
+            <header class="usps__head">
+                <h2 class="usps__title">Dlaczego warto wybrać nasze mąki i ziarna</h2>
+                <p class="usps__lead">Naturalne, świeżo mielone, bezpośrednio z małego gospodarstwa.</p>
+            </header>
+            <div class="usps__items">
+                <article class="usp">
+                    <div class="usp__icon"><svg class="i">
+                            <use href="#i-wheat-ol" />
+                        </svg></div>
+                    <h3 class="usp__name">Ekologiczne zboża</h3>
+                    <p class="usp__text">Uprawy bez sztucznych polepszaczy.</p>
+                </article>
+                <article class="usp">
+                    <div class="usp__icon"><svg class="i">
+                            <use href="#i-mill-ol" />
+                        </svg></div>
+                    <h3 class="usp__name">Tradycyjne mielenie</h3>
+                    <p class="usp__text">Aromat i wartości odżywcze zachowane.</p>
+                </article>
+                <article class="usp">
+                    <div class="usp__icon"><svg class="i">
+                            <use href="#i-truck-ol" />
+                        </svg></div>
+                    <h3 class="usp__name">Dostawa w całej Polsce</h3>
+                    <p class="usp__text">Prosto od producenta do Twojego domu.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- POLECANE PRODUKTY -->
+    <section id="sklep" class="section products-grid" aria-label="Polecane produkty">
+        <div class="container">
+            <header class="products-grid__head">
+                <h2 class="products-grid__title">Polecane produkty</h2>
+                <a class="btn btn__primary" href="/sklep">Zobacz cały sklep</a>
+            </header>
+            <div class="products-grid__items">
+                <article class="product-card">
+                    <a class="product-card__media" href="#"><img src="prod1.jpg" alt="Mąka razowa z żyta"></a>
+                    <h3 class="product-card__title"><a href="#">Mąka razowa z żyta</a></h3>
+                    <div class="product-card__badges"><span class="badge">0,5kg</span><span
+                            class="badge">1kg</span><span class="badge">5kg</span><span class="badge">10kg</span></div>
+                    <div class="product-card__foot"><span class="product-card__price">od 7,90 zł</span><a
+                            class="btn btn__secondary" href="#">Do koszyka</a></div>
+                </article>
+                <article class="product-card">
+                    <a class="product-card__media" href="#"><img src="prod2.jpg" alt="Ziarno orkiszu"></a>
+                    <h3 class="product-card__title"><a href="#">Ziarno orkiszu</a></h3>
+                    <div class="product-card__badges"><span class="badge">1kg</span><span class="badge">5kg</span><span
+                            class="badge">10kg</span></div>
+                    <div class="product-card__foot"><span class="product-card__price">od 9,50 zł</span><a
+                            class="btn btn__secondary" href="#">Do koszyka</a></div>
+                </article>
+                <!-- dodaj kolejne karty wg potrzeby -->
+            </div>
+        </div>
+    </section>
+
+    <!-- O NAS -->
+    <section class="section about" aria-label="O nas">
+        <div class="container about__inner">
+            <div class="about__media"><img src="about.jpg" alt="Nasze gospodarstwo i młyn"></div>
+            <div class="about__content">
+                <header class="about__head">
+                    <h2 class="about__title">Poznaj naszą historię</h2>
+                    <p class="about__lead">Małe gospodarstwo, wielka dbałość o jakość — od pola po Twoją kuchnię.</p>
+                </header>
+                <div class="about__text">
+                    <p>Pracujemy w rytmie natury. Mielimy krótko po zbiorach, aby zachować aromat i wartości odżywcze.
+                    </p>
+                    <ul class="about__list">
+                        <li>Świeże mielenie na zamówienie</li>
+                        <li>Prosto od rolnika — bez pośredników</li>
+                        <li>Klasyczne zboża: żyto, orkisz, płaskurka, samopsza</li>
+                    </ul>
+                </div>
+                <div class="about__cta">
+                    <a class="btn btn__primary" href="/sklep">Zobacz sklep</a>
+                    <a class="btn btn__secondary" href="#kontakt">Zapytaj o dostępność</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAKT + MAPA -->
+    <section id="kontakt" class="section contact" aria-label="Kontakt i mapa">
+        <div class="container contact__inner">
+            <div class="contact__box">
+                <header class="contact__head">
+                    <h2 class="contact__title">Skontaktuj się z nami</h2>
+                    <p class="contact__lead">Masz pytania o mąki, ziarna lub wysyłkę? Napisz do nas.</p>
+                </header>
+                <form class="contact__form" action="#" method="post" novalidate>
+                    <div class="form__group">
+                        <label class="form__label" for="c-name">Imię i nazwisko</label>
+                        <input class="input" id="c-name" name="name" type="text" placeholder="Twoje imię i nazwisko"
+                            required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="c-email">E-mail</label>
+                        <input class="input" id="c-email" name="email" type="email" placeholder="nazwa@domena.pl"
+                            required>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="c-msg">Wiadomość</label>
+                        <textarea class="textarea" id="c-msg" name="message" placeholder="Napisz czego potrzebujesz..."
+                            rows="5" required></textarea>
+                    </div>
+                    <button class="btn btn__primary" type="submit">Wyślij wiadomość</button>
+                </form>
+                <div class="contact__meta">
+                    <p><strong>Telefon:</strong> +48 000 000 000</p>
+                    <p><strong>E-mail:</strong> kontakt@twojadomena.pl</p>
+                    <p><strong>Adres:</strong> Roztoka, ul. Wrzosowa 9</p>
+                </div>
+            </div>
+            <div class="contact__map">
+                <iframe title="Mapa dojazdu" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                    src="https://www.google.com/maps?q=Roztoka%20Wrzosowa%209&output=embed"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer__top">
+                <div class="footer__brand">
+                    <a class="footer__logo" href="/"><img src="logo.svg" alt="Twoja marka"></a>
+                    <p class="footer__tagline">Naturalne mąki i ziarna — świeżo mielone, prosto od rolnika.</p>
+                </div>
+                <nav class="footer__nav" aria-label="Nawigacja w stopce">
+                    <div class="footer__col">
+                        <h3 class="footer__title">Sklep</h3>
+                        <ul class="footer__list">
+                            <li><a href="/sklep">Wszystkie produkty</a></li>
+                            <li><a href="#">Mąki razowe</a></li>
+                            <li><a href="#">Ziarna</a></li>
+                            <li><a href="/koszyk">Koszyk</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__col">
+                        <h3 class="footer__title">Informacje</h3>
+                        <ul class="footer__list">
+                            <li><a href="/o-nas">O nas</a></li>
+                            <li><a href="/dostawa">Dostawa i płatności</a></li>
+                            <li><a href="/regulamin">Regulamin</a></li>
+                            <li><a href="/polityka-prywatnosci">Polityka prywatności</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__col">
+                        <h3 class="footer__title">Kontakt</h3>
+                        <ul class="footer__list">
+                            <li><a href="tel:+48000000000">+48 000 000 000</a></li>
+                            <li><a href="mailto:kontakt@twojadomena.pl">kontakt@twojadomena.pl</a></li>
+                            <li>Roztoka, ul. Wrzosowa 9</li>
+                        </ul>
+                        <div class="footer__social">
+                            <a class="footer__social-link" href="#" aria-label="Facebook">
+                                <svg class="i" viewBox="0 0 24 24">
+                                    <path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H8v3h3v7h3v-7h3l1-3h-4V9c0-.6.4-1 1-1Z"
+                                        fill="currentColor" />
+                                </svg>
+                            </a>
+                            <a class="footer__social-link" href="#" aria-label="Instagram">
+                                <svg class="i" viewBox="0 0 24 24">
+                                    <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Z"
+                                        fill="none" stroke="currentColor" stroke-width="2" />
+                                    <circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor"
+                                        stroke-width="2" />
+                                    <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+                <div class="footer__newsletter">
+                    <h3 class="footer__title">Bądź na bieżąco</h3>
+                    <form class="footer__form" action="#" method="post" novalidate>
+                        <input class="input" type="email" name="email" placeholder="Twój e-mail">
+                        <button class="btn btn__primary" type="submit">Zapisz się</button>
+                    </form>
+                    <p class="footer__hint">Zero spamu. Tylko świeże wieści o mąkach i ziarnach.</p>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copy">© <span id="ycopy"></span> Twoja Marka. Wszelkie prawa zastrzeżone.</p>
+                <div class="footer__links">
+                    <a href="/polityka-prywatnosci">Prywatność</a>
+                    <a href="/regulamin">Regulamin</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Rok w stopce
+        document.getElementById('ycopy')?.append(new Date().getFullYear());
+
+        // Progresywne wideo w hero (poster -> video)
+        (function () {
+            const root = document.querySelector('.hero[data-hero]');
+            if (!root) return;
+            const wrap = root.querySelector('[data-hero-video]');
+            const tmpl = root.querySelector('template[data-hero-tmpl]');
+            if (!wrap || !tmpl || !('content' in tmpl)) return;
+
+            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const saveData = navigator.connection && navigator.connection.saveData;
+            const isMobile = matchMedia('(max-width: 767px)').matches;
+            if (reduce || saveData) return; // chcesz: if (isMobile) return;
+
+            const frag = tmpl.content.cloneNode(true);
+            const video = frag.querySelector('video');
+            if (!video) return;
+
+            video.preload = 'metadata';
+            try { video.load(); } catch (e) { }
+
+            wrap.appendChild(frag);
+
+            const start = () => {
+                video.play().catch(() => { });
+                root.classList.add('is-video-playing'); // ukrywa poster (opacity 0)
+            };
+            video.addEventListener('canplay', start, { once: true });
+
+            // watchdog (słabe łącze)
+            setTimeout(() => { if (!root.classList.contains('is-video-playing')) start(); }, 1800);
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) video.pause(); else video.play().catch(() => { });
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
